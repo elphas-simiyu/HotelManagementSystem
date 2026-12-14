@@ -1,0 +1,11 @@
+import api, { unwrap } from './api';
+export const getRooms = (params) => unwrap(api.get('/rooms', { params }));
+export const getRoom = (id) => unwrap(api.get(`/rooms/${id}`));
+export const getAvailableRooms = (params) => unwrap(api.get('/rooms/available', { params }));
+export const getQuote = (id, params) => unwrap(api.get(`/rooms/${id}/quote`, { params }));
+export const getRoomTypes = () => unwrap(api.get('/rooms/types'));
+export const createRoom = (b) => unwrap(api.post('/rooms', b));
+export const updateRoom = (id, b) => unwrap(api.put(`/rooms/${id}`, b));
+export const deleteRoom = (id) => unwrap(api.delete(`/rooms/${id}`));
+export const createRoomType = (b) => unwrap(api.post('/rooms/types', b));
+export const deleteRoomType = (id) => unwrap(api.delete(`/rooms/types/${id}`));

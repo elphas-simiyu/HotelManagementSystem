@@ -1,0 +1,10 @@
+import api, { unwrap } from './api';
+export const getFood = (params) => unwrap(api.get('/food', { params }));
+export const getFoodItem = (id) => unwrap(api.get(`/food/${id}`));
+export const getCategories = () => unwrap(api.get('/food/categories'));
+export const createItem = (b) => unwrap(api.post('/food', b));
+export const updateItem = (id, b) => unwrap(api.put(`/food/${id}`, b));
+export const deleteItem = (id) => unwrap(api.delete(`/food/${id}`));
+export const createCategory = (b) => unwrap(api.post('/food/categories', b));
+export const updateCategory = (id, b) => unwrap(api.put(`/food/categories/${id}`, b));
+export const deleteCategory = (id) => unwrap(api.delete(`/food/categories/${id}`));
